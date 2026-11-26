@@ -1,0 +1,329 @@
+[
+  {
+    "id": "heart",
+    "name": "Heart",
+    "icon": "🫀",
+    "color": "#C0392B",
+    "system": "cardiovascular",
+    "position": [-0.07, 0.30, 0.04],
+    "location": "Mediastinum, slightly left of centre, between the lungs",
+    "function": "Pump oxygenated blood to the body and deoxygenated blood to the lungs in a continuous cycle.",
+    "description": "The heart is a hollow, muscular organ about the size of a fist. It contracts approximately 100,000 times per day, pumping roughly 7,000 litres of blood. It has four chambers — two atria and two ventricles — separated by valves that ensure one-directional blood flow. The right side handles pulmonary circulation; the left side handles systemic circulation.",
+    "components": [
+      { "id": "right_atrium", "name": "Right Atrium", "icon": "◑", "function": "Receives deoxygenated blood from the body via the superior and inferior vena cava.", "description": "The right atrium is the upper-right chamber. It collects venous blood returning from systemic circulation and contracts to push blood through the tricuspid valve into the right ventricle." },
+      { "id": "tricuspid_valve", "name": "Tricuspid Valve", "icon": "△", "function": "One-way valve preventing backflow from right ventricle to right atrium.", "description": "The tricuspid valve has three cusps (leaflets) anchored by chordae tendinae to papillary muscles. It opens during diastole (relaxation) and closes during systole (contraction) to prevent regurgitation." },
+      { "id": "right_ventricle", "name": "Right Ventricle", "icon": "◐", "function": "Pumps deoxygenated blood to the lungs via the pulmonary trunk.", "description": "The right ventricle has thinner walls than the left because pulmonary resistance is lower. It contracts during systole, pushing blood through the pulmonary valve into the pulmonary trunk and onward to the lungs." },
+      { "id": "pulmonary_valve", "name": "Pulmonary Valve", "icon": "⊿", "function": "Prevents backflow from pulmonary trunk into right ventricle.", "description": "A semilunar valve with three cup-shaped cusps. It opens when right ventricular pressure exceeds pulmonary trunk pressure, allowing blood to exit towards the lungs." },
+      { "id": "left_atrium", "name": "Left Atrium", "icon": "◕", "function": "Receives oxygenated blood from the lungs via the four pulmonary veins.", "description": "The left atrium is the upper-left chamber. It receives freshly oxygenated blood from the lungs and contracts to push it through the mitral valve into the left ventricle." },
+      { "id": "mitral_valve", "name": "Mitral Valve", "icon": "▽", "function": "One-way valve between left atrium and left ventricle.", "description": "Also called the bicuspid valve, it has two cusps. The mitral valve closes during ventricular systole to prevent backflow of blood from left ventricle into left atrium." },
+      { "id": "left_ventricle", "name": "Left Ventricle", "icon": "●", "function": "Pumps oxygenated blood into the aorta at high pressure for systemic circulation.", "description": "The left ventricle has the thickest muscular walls because it must generate enough pressure to circulate blood throughout the entire body. Its ejection fraction is typically 55-70%." },
+      { "id": "aortic_valve", "name": "Aortic Valve", "icon": "⊕", "function": "Prevents backflow from aorta into the left ventricle during diastole.", "description": "A semilunar valve with three cusps. The coronary arteries arise from sinuses behind two of its cusps. It opens during ventricular systole and closes as ventricular pressure drops." },
+      { "id": "aorta", "name": "Aorta", "icon": "↑", "function": "The body's largest artery — distributes oxygenated blood to all systemic circuits.", "description": "The ascending aorta arises from the left ventricle, arches over (aortic arch) to give branches to the head and arms, then descends as the thoracic and abdominal aorta." },
+      { "id": "superior_vena_cava", "name": "Superior Vena Cava", "icon": "↓", "function": "Returns deoxygenated blood from the head, neck, arms and upper thorax to the right atrium.", "description": "Formed by the union of the right and left brachiocephalic veins, the SVC delivers venous blood from structures above the diaphragm directly into the right atrium." },
+      { "id": "coronary_arteries", "name": "Coronary Arteries", "icon": "🔀", "function": "Supply blood to the heart muscle itself via the left anterior descending and right coronary arteries.", "description": "The left main coronary artery divides into the LAD and circumflex arteries. The right coronary artery supplies the right ventricle and inferior portions. Blockage causes myocardial infarction (heart attack)." },
+      { "id": "interventricular_septum", "name": "Interventricular Septum", "icon": "▌", "function": "Muscular wall dividing the left and right ventricles.", "description": "The septum prevents mixing of oxygenated and deoxygenated blood. The upper portion (membranous septum) is thin; the lower portion (muscular septum) is thick. Defects here cause ventricular septal defect (VSD)." }
+    ],
+    "simulation": {
+      "name": "Cardiac Cycle — Blood Circulation",
+      "totalSteps": 9,
+      "steps": [
+        { "step": 1, "label": "Deoxygenated blood enters Right Atrium", "detail": "Blood from the body, depleted of oxygen, flows through the superior and inferior vena cava into the right atrium. The atrium expands to receive this blood during diastole." },
+        { "step": 2, "label": "Tricuspid valve opens", "detail": "The right atrium contracts, increasing pressure. The tricuspid valve opens, allowing blood to flow downward into the right ventricle. This phase is called atrial systole." },
+        { "step": 3, "label": "Right Ventricle contracts", "detail": "The right ventricle undergoes systole — powerful muscular contraction. The tricuspid valve snaps shut (you hear this as the first heart sound), and pressure builds rapidly." },
+        { "step": 4, "label": "Blood pumped to Lungs", "detail": "The pulmonary valve opens as right ventricular pressure exceeds pulmonary trunk pressure. Blood is ejected into the pulmonary trunk and travels through the left and right pulmonary arteries to the lungs." },
+        { "step": 5, "label": "Gas exchange in Lungs", "detail": "In the alveoli, oxygen diffuses into the blood and carbon dioxide diffuses out. Haemoglobin binds four oxygen molecules, turning the blood bright red (oxygenated)." },
+        { "step": 6, "label": "Oxygenated blood returns via Pulmonary Veins", "detail": "Four pulmonary veins (two from each lung) carry oxygenated blood back to the left atrium. The pulmonary veins are the only veins in the body that carry oxygen-rich blood." },
+        { "step": 7, "label": "Left Atrium contracts — Mitral valve opens", "detail": "The left atrium contracts, pushing blood through the open mitral valve into the left ventricle. This is the final phase of filling before the powerful left ventricular systole." },
+        { "step": 8, "label": "Left Ventricle contracts — maximum pressure", "detail": "The left ventricle generates systolic pressure of ~120 mmHg. The mitral valve closes (second heart sound) and the aortic valve opens. This is the most powerful pump action in the body." },
+        { "step": 9, "label": "Blood enters Aorta — systemic circulation begins", "detail": "Oxygenated blood is ejected into the ascending aorta, travels through the aortic arch, and is distributed to organs and tissues throughout the body. The cycle repeats ~72 times per minute." }
+      ]
+    }
+  },
+  {
+    "id": "brain",
+    "name": "Brain",
+    "icon": "🧠",
+    "color": "#C9A99E",
+    "system": "nervous",
+    "position": [0, 0.84, -0.01],
+    "location": "Cranial cavity within the skull",
+    "function": "Process sensory information, generate motor commands, regulate body functions, and produce consciousness and cognition.",
+    "description": "The human brain weighs approximately 1.4 kg and contains roughly 86 billion neurons and an equal number of non-neuronal cells. It is the most complex structure known in the universe, capable of processing 11 million bits of sensory information per second. It consumes 20% of the body's oxygen despite being only 2% of its weight.",
+    "components": [
+      { "id": "frontal_lobe", "name": "Frontal Lobe", "icon": "🧠", "function": "Executive function, decision-making, planning, voluntary movement, personality and speech production.", "description": "The frontal lobe occupies the anterior portion of each hemisphere. The precentral gyrus contains the primary motor cortex. Broca's area (left hemisphere) controls speech production. Damage causes personality changes and impaired planning." },
+      { "id": "parietal_lobe", "name": "Parietal Lobe", "icon": "📍", "function": "Processes touch, temperature, pain, proprioception, and spatial awareness.", "description": "The postcentral gyrus (primary somatosensory cortex) receives sensory signals from the body. The parietal lobe integrates this with visual information to produce a spatial map of the body in its environment." },
+      { "id": "temporal_lobe", "name": "Temporal Lobe", "icon": "👂", "function": "Processes auditory information, language comprehension (Wernicke's area), and memory formation.", "description": "The superior temporal gyrus contains the primary auditory cortex. Wernicke's area (left hemisphere) interprets language. The medial temporal lobe (including hippocampus) is essential for converting short-term to long-term memories." },
+      { "id": "occipital_lobe", "name": "Occipital Lobe", "icon": "👁", "function": "Processes visual information from the retinae — recognising shape, colour, motion and depth.", "description": "The primary visual cortex (V1) in the calcarine sulcus receives input from the lateral geniculate nucleus. Surrounding visual association areas interpret what is seen. Damage causes cortical blindness or visual agnosia." },
+      { "id": "cerebellum", "name": "Cerebellum", "icon": "🌀", "function": "Coordinates movement, maintains balance and posture, and refines motor skills.", "description": "The cerebellum has a highly folded cortex (folia) giving it a large surface area. It receives inputs from the spinal cord, brainstem and cerebral cortex, and fine-tunes movement by comparing intended vs actual motion. Damage causes ataxia." },
+      { "id": "brainstem", "name": "Brainstem", "icon": "⚡", "function": "Controls vital functions: breathing, heart rate, blood pressure, consciousness, and sleep-wake cycles.", "description": "The brainstem consists of the midbrain, pons and medulla oblongata. It contains ascending and descending tracts connecting the brain to the spinal cord, and houses 10 of the 12 cranial nerve nuclei." },
+      { "id": "corpus_callosum", "name": "Corpus Callosum", "icon": "🔗", "function": "Largest white matter tract — connects corresponding areas of the left and right cerebral hemispheres.", "description": "Contains approximately 200-250 million axons. It allows the two hemispheres to share information and coordinate activity. Severing it (commissurotomy, done for severe epilepsy) produces 'split-brain' phenomena." },
+      { "id": "thalamus", "name": "Thalamus", "icon": "📡", "function": "Main sensory relay station — routes all sensory signals (except smell) to the appropriate cortical area.", "description": "Paired egg-shaped structures in the diencephalon. Each nucleus in the thalamus projects to a specific cortical region. The thalamus also plays a role in consciousness and sleep regulation." },
+      { "id": "hypothalamus", "name": "Hypothalamus", "icon": "🌡", "function": "Maintains homeostasis — controls temperature, hunger, thirst, hormones, and the autonomic nervous system.", "description": "Despite being only 4 grams, the hypothalamus controls the pituitary gland via releasing hormones, regulating growth, reproduction, metabolism and stress responses. It links the nervous system to the endocrine system." },
+      { "id": "hippocampus", "name": "Hippocampus", "icon": "🐠", "function": "Converts short-term memories into long-term memories; involved in spatial navigation.", "description": "The hippocampus (Greek: seahorse) is part of the medial temporal lobe. Place cells and grid cells here help build cognitive maps of the environment. Damage (as in Alzheimer's disease) prevents new memory formation." },
+      { "id": "amygdala", "name": "Amygdala", "icon": "😨", "function": "Processes emotions, particularly fear, threat detection, and emotional memory formation.", "description": "The almond-shaped amygdala rapidly evaluates stimuli for potential danger. It triggers the fight-or-flight response via the hypothalamus and autonomic nervous system. It modulates memory consolidation for emotionally significant events." }
+    ],
+    "simulation": {
+      "name": "Neural Signal Transmission",
+      "totalSteps": 5,
+      "steps": [
+        { "step": 1, "label": "Sensory signal enters via peripheral nerves", "detail": "A stimulus (touch, light, sound) activates sensory receptors. Action potentials travel along sensory neurons towards the spinal cord and brain. These electrical impulses travel at up to 120 m/s along myelinated fibres." },
+        { "step": 2, "label": "Signal travels up spinal cord to thalamus", "detail": "Ascending sensory tracts (spinothalamic, dorsal column-medial lemniscal) carry the signal up the spinal cord. The brainstem relays and modulates the signals. The thalamus receives and routes sensory information to the appropriate cortical region." },
+        { "step": 3, "label": "Brain processes — appropriate lobe activates", "detail": "The relevant sensory cortex activates: somatosensory cortex for touch, visual cortex for light, auditory cortex for sound. Association areas integrate information with memory and context. The prefrontal cortex evaluates and plans a response." },
+        { "step": 4, "label": "Motor cortex sends instructions", "detail": "The primary motor cortex generates a motor command. Signals descend via the corticospinal (pyramidal) tract through the brainstem and spinal cord. Each motor neuron controls a specific muscle group via the neuromuscular junction." },
+        { "step": 5, "label": "Muscles respond — action completed", "detail": "Motor neurons release acetylcholine at the neuromuscular junction. This triggers muscle fiber contraction via the sliding filament mechanism. The cerebellum simultaneously fine-tunes the movement for accuracy and smoothness." }
+      ]
+    }
+  },
+  {
+    "id": "left_lung",
+    "name": "Left Lung",
+    "icon": "🫁",
+    "color": "#D4927A",
+    "system": "respiratory",
+    "position": [-0.185, 0.35, 0.00],
+    "location": "Left thoracic cavity",
+    "function": "Gas exchange — absorb oxygen from inhaled air into the blood and expel carbon dioxide.",
+    "description": "The left lung is slightly smaller than the right, with two lobes (upper and lower), because the heart occupies the cardiac notch on its medial surface. It receives deoxygenated blood from the right ventricle via the pulmonary artery and returns oxygenated blood to the left atrium via two pulmonary veins.",
+    "components": [
+      { "id": "trachea", "name": "Trachea", "icon": "⬇", "function": "Air passage from the larynx to the two main bronchi; kept open by C-shaped cartilage rings.", "description": "The trachea is 10-12 cm long and 2 cm wide. Its posterior wall is membranous, allowing the oesophagus to expand during swallowing. Cilia and mucus trap particles; coughing expels them upward." },
+      { "id": "left_bronchus", "name": "Left Main Bronchus", "icon": "↙", "function": "Carries air from trachea into the left lung.", "description": "The left main bronchus is longer and more horizontal than the right, explaining why inhaled foreign bodies more often lodge in the right lung. It divides into the upper and lower lobe bronchi." },
+      { "id": "bronchioles", "name": "Bronchioles", "icon": "🌿", "function": "Small airways distributing air throughout each lung lobe; control airflow via smooth muscle.", "description": "Bronchioles lack cartilage, relying on smooth muscle for support. Terminal bronchioles lead to respiratory bronchioles, then to alveolar ducts. Bronchospasm (smooth muscle contraction) causes the wheeze in asthma." },
+      { "id": "alveoli", "name": "Alveoli", "icon": "🔵", "function": "Tiny air sacs where oxygen diffuses into blood and carbon dioxide diffuses out.", "description": "Each lung contains approximately 300-400 million alveoli, providing a total surface area of 70 m² — the size of a tennis court. Type I pneumocytes form the thin barrier; Type II cells secrete surfactant which reduces surface tension and prevents collapse." },
+      { "id": "left_upper_lobe", "name": "Upper Lobe", "icon": "⬆", "function": "Upper portion of left lung; apex lies above the clavicle.", "description": "The upper lobe of the left lung has an oblique fissure separating it from the lower lobe. Its apex extends into the root of the neck. Tuberculosis preferentially affects the apices due to higher oxygen tension." },
+      { "id": "left_lower_lobe", "name": "Lower Lobe", "icon": "⬇", "function": "Larger lower segment of left lung; in contact with the diaphragm inferiorly.", "description": "The left lower lobe participates in gas exchange with each breath and is drained by the inferior pulmonary vein. Its basal segments are the most affected by pneumonia due to gravitational pooling of secretions." },
+      { "id": "pulmonary_artery", "name": "Pulmonary Artery", "icon": "🔴", "function": "Carries deoxygenated blood from the right ventricle to the lungs for oxygenation.", "description": "The pulmonary trunk divides into left and right pulmonary arteries. These are the only arteries in the body that carry deoxygenated blood. They follow the bronchial tree, subdividing alongside the airways." },
+      { "id": "diaphragm", "name": "Diaphragm", "icon": "⬛", "function": "Main breathing muscle — contracts to enlarge thoracic cavity during inhalation.", "description": "The dome-shaped diaphragm is innervated by the phrenic nerve (C3-C5). When it contracts, it flattens, increasing thoracic volume by ~500 mL during quiet breathing. It has openings for the aorta, oesophagus, and inferior vena cava." }
+    ],
+    "simulation": {
+      "name": "Respiratory Cycle — Gas Exchange",
+      "totalSteps": 8,
+      "steps": [
+        { "step": 1, "label": "Diaphragm contracts and flattens", "detail": "The phrenic nerve fires, triggering diaphragm contraction. The dome descends 1-2 cm (quiet breathing) or up to 10 cm (deep breathing). Intercostal muscles also contract, raising the rib cage outward and upward." },
+        { "step": 2, "label": "Thoracic cavity expands — pressure drops", "detail": "As thoracic volume increases, intrapulmonary pressure drops below atmospheric pressure (from 760 to ~758 mmHg). This pressure gradient drives air into the lungs — Boyle's Law in action." },
+        { "step": 3, "label": "Air enters: nose → trachea → bronchi", "detail": "Air is filtered, warmed and humidified in the nasal passages. It passes through the pharynx, larynx and trachea. The epiglottis prevents aspiration during swallowing." },
+        { "step": 4, "label": "Air reaches bronchioles and alveoli", "detail": "Air travels through progressively narrowing bronchioles until it reaches the alveolar sacs. Surfactant lining the alveoli reduces surface tension, preventing collapse at end-expiration (Laplace's law)." },
+        { "step": 5, "label": "Oxygen diffuses into blood", "detail": "Across the 0.3 µm alveolar-capillary membrane, O₂ diffuses down its partial pressure gradient (alveolar PO₂ ≈ 104 mmHg → venous PO₂ ≈ 40 mmHg). Haemoglobin binds O₂ cooperatively (sigmoidal oxygen-dissociation curve)." },
+        { "step": 6, "label": "CO₂ diffuses from blood to alveolus", "detail": "Carbon dioxide (venous PCO₂ ≈ 46 mmHg → alveolar PCO₂ ≈ 40 mmHg) diffuses 20× faster than O₂ due to its higher solubility. 70% travels as bicarbonate ions; 23% bound to haemoglobin; 7% dissolved." },
+        { "step": 7, "label": "Oxygenated blood returns to heart", "detail": "Oxygenated blood exits the alveolar capillaries, collects in pulmonary venules, and flows via two left pulmonary veins back to the left atrium. Blood now has PO₂ ≈ 100 mmHg." },
+        { "step": 8, "label": "Exhalation — passive recoil", "detail": "The diaphragm relaxes, the chest wall recoils, intrapulmonary pressure rises above atmospheric, and air is expelled. Quiet exhalation is passive; forced exhalation uses internal intercostals and abdominal muscles." }
+      ]
+    }
+  },
+  {
+    "id": "right_lung",
+    "name": "Right Lung",
+    "icon": "🫁",
+    "color": "#D4927A",
+    "system": "respiratory",
+    "position": [0.185, 0.35, 0.00],
+    "location": "Right thoracic cavity",
+    "function": "Gas exchange — absorb oxygen from inhaled air into the blood and expel carbon dioxide.",
+    "description": "The right lung is larger than the left, having three lobes (upper, middle, lower) and ten bronchopulmonary segments. It is separated from the left lung by the mediastinum. Each minute at rest, the lungs process about 6 litres of air (tidal volume × respiratory rate).",
+    "components": [
+      { "id": "right_bronchus", "name": "Right Main Bronchus", "icon": "↘", "function": "Wider and more vertical than left — carries air from trachea to the right lung.", "description": "The right main bronchus is shorter (2.5 cm), wider, and deviates less from the trachea than the left. This makes it the more common site for inhaled foreign body lodgement." },
+      { "id": "right_upper_lobe", "name": "Upper Lobe", "icon": "⬆", "function": "Superior portion of right lung; apex in the root of neck.", "description": "The right upper lobe has three bronchopulmonary segments: apical, posterior, and anterior. It is separated from the middle lobe by the horizontal fissure." },
+      { "id": "right_middle_lobe", "name": "Middle Lobe", "icon": "➡", "function": "Small middle lobe of the right lung; unique to the right side.", "description": "The right middle lobe is bounded above by the horizontal fissure and below by the oblique fissure. It has two bronchopulmonary segments: lateral and medial." },
+      { "id": "right_lower_lobe", "name": "Lower Lobe", "icon": "⬇", "function": "Largest lobe of the right lung; in contact with the diaphragm.", "description": "The right lower lobe has five bronchopulmonary segments. Its basal segments lie on the diaphragm. This is the most common site for aspiration pneumonia in supine patients." }
+    ],
+    "simulation": {
+      "name": "Respiratory Cycle — Gas Exchange",
+      "totalSteps": 8,
+      "steps": [
+        { "step": 1, "label": "Diaphragm contracts and flattens", "detail": "The phrenic nerve fires, triggering diaphragm contraction. The dome descends 1-2 cm (quiet breathing) or up to 10 cm (deep breathing). Intercostal muscles also contract, raising the rib cage outward and upward." },
+        { "step": 2, "label": "Thoracic cavity expands — pressure drops", "detail": "As thoracic volume increases, intrapulmonary pressure drops below atmospheric pressure (from 760 to ~758 mmHg). This pressure gradient drives air into the lungs — Boyle's Law in action." },
+        { "step": 3, "label": "Air enters: nose → trachea → bronchi", "detail": "Air is filtered, warmed and humidified in the nasal passages. It passes through the pharynx, larynx and trachea. The epiglottis prevents aspiration during swallowing." },
+        { "step": 4, "label": "Air reaches bronchioles and alveoli", "detail": "Air travels through progressively narrowing bronchioles until it reaches the alveolar sacs. Surfactant lining the alveoli reduces surface tension, preventing collapse at end-expiration." },
+        { "step": 5, "label": "Oxygen diffuses into blood", "detail": "Across the 0.3 µm alveolar-capillary membrane, O₂ diffuses down its partial pressure gradient. Haemoglobin binds O₂ cooperatively (sigmoidal oxygen-dissociation curve)." },
+        { "step": 6, "label": "CO₂ diffuses from blood to alveolus", "detail": "Carbon dioxide diffuses 20× faster than O₂. 70% travels as bicarbonate ions; 23% bound to haemoglobin; 7% dissolved in plasma." },
+        { "step": 7, "label": "Oxygenated blood returns to heart", "detail": "Blood exits via pulmonary venules, flows through pulmonary veins back to the left atrium. Blood now has PO₂ ≈ 100 mmHg." },
+        { "step": 8, "label": "Exhalation — passive recoil", "detail": "The diaphragm relaxes, chest wall recoils, intrapulmonary pressure rises, and air is expelled." }
+      ]
+    }
+  },
+  {
+    "id": "liver",
+    "name": "Liver",
+    "icon": "🫀",
+    "color": "#8B1A1A",
+    "system": "digestive",
+    "position": [0.09, 0.14, 0.03],
+    "location": "Right hypochondrium and epigastrium, beneath the diaphragm",
+    "function": "Metabolise nutrients, detoxify substances, produce bile, synthesise proteins, and store glycogen.",
+    "description": "The liver is the largest internal organ, weighing 1.5 kg. It is unique in receiving a dual blood supply: the hepatic artery (25% oxygenated) and portal vein (75% nutrient-rich from intestines). It performs over 500 metabolic functions.",
+    "components": [
+      { "id": "right_lobe", "name": "Right Lobe", "icon": "◧", "function": "Largest lobe; primary site of metabolic processing.", "description": "The right lobe of the liver is 6× larger than the left. It contains the majority of hepatocytes arranged in hexagonal lobules around central veins." },
+      { "id": "left_lobe", "name": "Left Lobe", "icon": "◨", "function": "Smaller left lobe extending towards the epigastrium.", "description": "The left lobe is separated from the right by the falciform ligament. It overlies the stomach and receives blood from the left branch of the portal vein." },
+      { "id": "gallbladder", "name": "Gallbladder", "icon": "🫒", "function": "Stores and concentrates bile produced by the liver; releases it during meals.", "description": "The gallbladder can hold 30-50 mL of bile. Cholecystokinin (CCK) from the duodenum triggers its contraction, releasing bile via the cystic duct into the common bile duct and duodenum." }
+    ],
+    "simulation": {
+      "name": "Hepatic Metabolism",
+      "totalSteps": 4,
+      "steps": [
+        { "step": 1, "label": "Portal blood enters liver", "detail": "Nutrient-rich blood from the intestines flows through the portal vein into the liver sinusoids." },
+        { "step": 2, "label": "Hepatocytes process nutrients", "detail": "Liver cells metabolise glucose (store as glycogen), process amino acids, and package lipids as lipoproteins." },
+        { "step": 3, "label": "Bile produced and secreted", "detail": "Hepatocytes secrete bile into canaliculi. Bile flows to bile ducts, stored in the gallbladder, released into the duodenum to emulsify dietary fats." },
+        { "step": 4, "label": "Processed blood exits via hepatic vein", "detail": "Cleaned, processed blood flows from central veins into hepatic veins and joins the inferior vena cava returning to the heart." }
+      ]
+    }
+  },
+  {
+    "id": "left_kidney",
+    "name": "Left Kidney",
+    "icon": "🫘",
+    "color": "#B02020",
+    "system": "urinary",
+    "position": [-0.12, 0.05, -0.09],
+    "location": "Retroperitoneal, left of vertebral column at T12-L3",
+    "function": "Filter blood, regulate fluid and electrolyte balance, produce urine, and secrete renin and erythropoietin.",
+    "description": "Each kidney filters the entire blood volume approximately 60 times per day — processing 180 litres of filtrate to produce 1-2 litres of urine. The functional unit is the nephron, of which each kidney contains approximately one million.",
+    "components": [
+      { "id": "renal_capsule", "name": "Renal Capsule", "icon": "🔲", "function": "Tough fibrous outer layer protecting the kidney from trauma and infection.", "description": "The renal capsule is a smooth, transparent membrane that can be easily stripped from a healthy kidney. It maintains the kidney's shape and provides a barrier against bacterial spread from the perirenal fat." },
+      { "id": "renal_cortex", "name": "Renal Cortex", "icon": "🟤", "function": "Outer functional region containing glomeruli, proximal and distal tubules.", "description": "The cortex is reddish-brown and granular in appearance. All glomeruli and most of the tubular system lie here. Renal cortical blood flow is very high (~90% of total renal blood flow) to support high filtration rates." },
+      { "id": "renal_medulla", "name": "Renal Medulla", "icon": "🔴", "function": "Inner region containing the loops of Henle and collecting ducts that concentrate urine.", "description": "The medulla has a striated appearance due to the parallel arrangement of tubules and collecting ducts. Its high osmolarity gradient (created by the loop of Henle) allows urine concentration up to 1200 mOsm/L." },
+      { "id": "renal_pyramids", "name": "Renal Pyramids", "icon": "△", "function": "Cone-shaped segments of medulla; papillae drain urine into minor calyces.", "description": "The human kidney has 8-18 renal pyramids. Each pyramid's apex (renal papilla) opens into a minor calyx, through which urine drains into the renal pelvis." },
+      { "id": "renal_pelvis", "name": "Renal Pelvis", "icon": "🔽", "function": "Funnel-shaped cavity collecting urine from the calyces and channelling it into the ureter.", "description": "The renal pelvis is continuous with the ureter. Peristaltic waves in the ureter propel urine toward the bladder. Obstruction (e.g., by kidney stones) causes hydronephrosis." },
+      { "id": "nephron", "name": "Nephron", "icon": "🔬", "function": "The functional unit of the kidney — filters blood, reabsorbs nutrients, and produces urine.", "description": "Each nephron consists of a renal corpuscle (glomerulus + Bowman's capsule) and a renal tubule. Cortical nephrons handle reabsorption; juxtamedullary nephrons with long loops of Henle concentrate urine." },
+      { "id": "glomerulus", "name": "Glomerulus", "icon": "⚪", "function": "Capillary tuft that filters blood by size and charge under hydrostatic pressure.", "description": "The glomerulus has filtration slits between podocyte foot processes, allowing water, ions, glucose, and urea to pass while retaining blood cells and large proteins. The filtration pressure is ~60 mmHg." },
+      { "id": "bowmans_capsule", "name": "Bowman's Capsule", "icon": "○", "function": "Cup-shaped membrane enclosing the glomerulus — collects the initial filtrate.", "description": "The parietal (outer) layer forms the wall; the visceral layer is the podocytes on the glomerulus. The filtrate collects in the urinary space between them and flows into the proximal convoluted tubule." },
+      { "id": "loop_of_henle", "name": "Loop of Henle", "icon": "∪", "function": "Creates a osmolarity gradient in the medulla that allows urine concentration.", "description": "The descending limb is permeable to water (which exits into the hypertonic medulla); the ascending limb is impermeable to water but pumps NaCl out. The countercurrent multiplier mechanism concentrates the medullary interstitium." },
+      { "id": "collecting_duct", "name": "Collecting Duct", "icon": "↓", "function": "Final segment fine-tuning water reabsorption under ADH (antidiuretic hormone) control.", "description": "Principal cells in the collecting duct respond to ADH (vasopressin) by inserting aquaporin-2 channels, increasing water permeability. High ADH → concentrated urine; low ADH → dilute urine (diabetes insipidus when absent)." },
+      { "id": "ureter", "name": "Ureter", "icon": "⬇", "function": "Muscular tube conveying urine from the renal pelvis to the urinary bladder.", "description": "Each ureter is 25-30 cm long. Peristaltic contractions every 10-30 seconds propel urine. The ureter has three natural narrowings (pelviureteric junction, pelvic brim, vesicoureteric junction) where kidney stones tend to impact." }
+    ],
+    "simulation": {
+      "name": "Renal Filtration — Urine Formation",
+      "totalSteps": 7,
+      "steps": [
+        { "step": 1, "label": "Blood enters via Renal Artery", "detail": "The renal artery (branch of the abdominal aorta) delivers blood to the kidney. It branches into segmental, interlobar, arcuate and interlobular arteries, finally reaching the glomerular afferent arterioles." },
+        { "step": 2, "label": "Glomerular filtration begins", "detail": "Hydrostatic pressure in the glomerular capillaries (60 mmHg) forces fluid through the filtration barrier into Bowman's capsule. 180 L of filtrate forms daily. Blood cells and large proteins remain in the blood." },
+        { "step": 3, "label": "Proximal tubule reabsorption", "detail": "65% of filtered sodium, glucose, amino acids, and water are reabsorbed in the proximal convoluted tubule via active and passive transport. Glucose is completely reabsorbed under normal blood glucose levels." },
+        { "step": 4, "label": "Loop of Henle — concentration", "detail": "The descending limb loses water into the hyperosmotic medulla. The ascending limb pumps NaCl out (without water), creating the corticopapillary osmolarity gradient (300 → 1200 mOsm/L). This gradient is essential for concentrating urine." },
+        { "step": 5, "label": "Distal tubule — fine regulation", "detail": "Aldosterone (from adrenal cortex) promotes Na⁺ reabsorption and K⁺ secretion in the distal tubule. This fine-tunes blood pressure and electrolyte balance. The tubuloglomerular feedback mechanism adjusts filtration rate." },
+        { "step": 6, "label": "Collecting duct — ADH controls water", "detail": "Under the influence of antidiuretic hormone (ADH), aquaporin water channels are inserted, allowing water reabsorption. The final urine (1-2 L/day) passes from collecting ducts into the renal pelvis." },
+        { "step": 7, "label": "Urine flows to bladder", "detail": "Urine drains from collecting ducts → renal papillae → minor calyces → major calyces → renal pelvis → ureter → urinary bladder. Urine is stored until micturition." }
+      ]
+    }
+  },
+  {
+    "id": "right_kidney",
+    "name": "Right Kidney",
+    "icon": "🫘",
+    "color": "#B02020",
+    "system": "urinary",
+    "position": [0.12, 0.00, -0.09],
+    "location": "Retroperitoneal, right of vertebral column at L1-L4 (slightly lower than left due to liver)",
+    "function": "Filter blood, regulate fluid and electrolyte balance, produce urine.",
+    "description": "The right kidney sits slightly lower than the left due to displacement by the liver. It is in direct contact with the right lobe of the liver, right flexure of the colon, and the duodenum on its anterior surface.",
+    "components": [
+      { "id": "renal_cortex", "name": "Renal Cortex", "icon": "🟤", "function": "Outer functional region containing glomeruli and tubules.", "description": "The cortex contains all glomeruli and most tubular components. It has a high metabolic rate and requires significant blood flow." },
+      { "id": "renal_medulla", "name": "Renal Medulla", "icon": "🔴", "function": "Inner region with loops of Henle creating urine concentration gradient.", "description": "The medullary osmolarity gradient is maintained by the counter-current mechanism of the loops of Henle." },
+      { "id": "ureter", "name": "Ureter", "icon": "⬇", "function": "Carries urine from renal pelvis to bladder.", "description": "The right ureter passes over the right common iliac artery at the pelvic brim before entering the bladder." }
+    ],
+    "simulation": {
+      "name": "Renal Filtration — Urine Formation",
+      "totalSteps": 7,
+      "steps": [
+        { "step": 1, "label": "Blood enters via Renal Artery", "detail": "The renal artery delivers blood. 20-25% of cardiac output reaches the kidneys each minute." },
+        { "step": 2, "label": "Glomerular filtration", "detail": "180 L/day of filtrate forms. Blood cells and proteins retained; water and small molecules pass." },
+        { "step": 3, "label": "Proximal tubule reabsorption", "detail": "65% of Na, all glucose and amino acids reabsorbed." },
+        { "step": 4, "label": "Loop of Henle — concentration", "detail": "Countercurrent multiplier creates medullary osmolarity gradient." },
+        { "step": 5, "label": "Distal tubule regulation", "detail": "Aldosterone controls Na/K balance." },
+        { "step": 6, "label": "Collecting duct — ADH effect", "detail": "ADH controls final water reabsorption." },
+        { "step": 7, "label": "Urine drains to bladder", "detail": "1-2 L/day of urine passes via ureter to bladder." }
+      ]
+    }
+  },
+  {
+    "id": "stomach",
+    "name": "Stomach",
+    "icon": "🫃",
+    "color": "#E8A87C",
+    "system": "digestive",
+    "position": [-0.07, 0.07, 0.04],
+    "location": "Left upper quadrant of the abdomen, below the diaphragm",
+    "function": "Store food, churn it mechanically, and begin chemical digestion with gastric acid and pepsin.",
+    "description": "The stomach holds up to 1-2 litres. Its rugae (internal folds) allow expansion. Gastric glands in the mucosa secrete 2 L of gastric juice daily containing HCl (pH 1.5-3.5) and pepsinogen, which denatures proteins and activates digestive enzymes.",
+    "components": [
+      { "id": "fundus", "name": "Fundus", "icon": "⬆", "function": "Dome-shaped upper portion; stores swallowed air and food.", "description": "The fundus is the superior portion of the stomach, normally filled with air (visible on X-ray). It relaxes receptively to accommodate large meals without increasing pressure." },
+      { "id": "body", "name": "Body", "icon": "▭", "function": "Main portion of the stomach; primary site of gastric secretion and food mixing.", "description": "The body contains most of the gastric glands with chief cells (secrete pepsinogen) and parietal cells (secrete HCl and intrinsic factor for B12 absorption)." },
+      { "id": "pylorus", "name": "Pyloric Sphincter", "icon": "⊙", "function": "Muscular valve controlling stomach emptying into the duodenum.", "description": "The pyloric sphincter opens periodically, releasing 2-3 mL of chyme at a time into the duodenum. Its opening is controlled by the degree of duodenal filling and pH." }
+    ],
+    "simulation": {
+      "name": "Gastric Digestion",
+      "totalSteps": 4,
+      "steps": [
+        { "step": 1, "label": "Food enters stomach", "detail": "Swallowed food passes through the oesophagus and cardiac sphincter into the stomach. The fundus relaxes receptively to accommodate the meal." },
+        { "step": 2, "label": "Gastric acid and enzymes secreted", "detail": "Parietal cells secrete HCl (pH 1.5-3.5) and intrinsic factor. Chief cells secrete pepsinogen, activated to pepsin by HCl. Mucus cells protect the stomach wall." },
+        { "step": 3, "label": "Mechanical churning — chyme formation", "detail": "Peristaltic waves mix food with gastric juice, breaking it into a semi-liquid called chyme. The pyloric sphincter retropulses food repeatedly, grinding it." },
+        { "step": 4, "label": "Chyme released to duodenum", "detail": "The pyloric sphincter relaxes and chyme enters the duodenum in small amounts, where bile and pancreatic juice continue digestion." }
+      ]
+    }
+  },
+  {
+    "id": "small_intestine",
+    "name": "Small Intestine",
+    "icon": "〰",
+    "color": "#E8C49C",
+    "system": "digestive",
+    "position": [0.00, -0.14, 0.03],
+    "location": "Central and lower abdomen, surrounded by the large intestine",
+    "function": "Complete digestion of food and absorb nutrients (carbohydrates, proteins, fats, vitamins, minerals) into the bloodstream.",
+    "description": "The small intestine is 6-7 metres long in life (longer post-mortem due to loss of muscle tone). Its surface area is amplified 600-fold by circular folds, villi and microvilli to 200-250 m² — the size of a tennis court and a half. Up to 90% of nutrient absorption occurs here.",
+    "components": [
+      { "id": "duodenum", "name": "Duodenum", "icon": "C", "function": "First 25 cm — receives chyme from stomach, bile from liver, and pancreatic juice; primary digestion zone.", "description": "The C-shaped duodenum receives acidic chyme from the stomach. The ampulla of Vater (papilla of Vater) opens here, delivering bile and pancreatic enzymes. Duodenal glands (Brunner's glands) secrete alkaline mucus to neutralise the acid." },
+      { "id": "jejunum", "name": "Jejunum", "icon": "~", "function": "Middle 2.5 m — primary site of nutrient absorption with the highest density of villi.", "description": "The jejunum has the tallest villi, most numerous circular folds (plicae circulares), and deepest crypts of Lieberkühn. It absorbs most glucose, amino acids, fatty acids and fat-soluble vitamins." },
+      { "id": "ileum", "name": "Ileum", "icon": "≈", "function": "Final 3.5 m — absorbs vitamin B12, bile salts, and any remaining nutrients.", "description": "The ileum has lower villus density and more goblet cells than the jejunum. It has Peyer's patches (lymphoid follicles) that sample intestinal contents for immune surveillance. The ileocaecal valve prevents backflow into the small intestine." },
+      { "id": "villi", "name": "Intestinal Villi", "icon": "↑↑", "function": "Finger-like mucosal projections increasing absorptive surface area ~10-fold.", "description": "Each villus is 0.5-1.6 mm tall and contains a central lacteal (lymphatic capillary) and a network of blood capillaries. Enterocytes on the villus surface have brush borders (microvilli) that increase area a further 20-fold." },
+      { "id": "microvilli", "name": "Microvilli (Brush Border)", "icon": "|||", "function": "Tiny projections on enterocytes; contain digestive enzymes (lactase, sucrase, peptidases) and transporters.", "description": "Each enterocyte has ~3,000 microvilli. The brush border enzymes (disaccharidases, peptidases) complete digestion at the cell surface. Transporters (SGLT1 for glucose, PepT1 for peptides) allow selective absorption." },
+      { "id": "lacteals", "name": "Lacteals", "icon": "⬜", "function": "Lymphatic capillaries in each villus — absorb fat-soluble vitamins and chylomicrons.", "description": "Dietary fat is re-packaged into chylomicrons after absorption by enterocytes. Chylomicrons are too large for blood capillaries and instead enter lacteals, travelling via the thoracic duct to the subclavian vein." },
+      { "id": "circular_folds", "name": "Circular Folds (Plicae Circulares)", "icon": "≡", "function": "Spiral mucosal folds that slow food transit and increase surface area ~3-fold.", "description": "Unlike rugae in the stomach, circular folds are permanent and are not smoothed out even when the intestine is fully distended. They are most prominent in the jejunum and reduce toward the ileum." }
+    ],
+    "simulation": {
+      "name": "Digestion and Absorption",
+      "totalSteps": 7,
+      "steps": [
+        { "step": 1, "label": "Chyme enters Duodenum", "detail": "Partially digested food (chyme) enters the duodenum through the pyloric sphincter. Its acidity triggers secretion of secretin and CCK from intestinal enteroendocrine cells." },
+        { "step": 2, "label": "Bile and pancreatic enzymes added", "detail": "CCK stimulates the gallbladder to contract, releasing bile that emulsifies dietary fats into tiny droplets. Pancreatic lipase, amylase and proteases complete digestion. The duodenal mucosa neutralises acidity with bicarbonate." },
+        { "step": 3, "label": "Peristaltic waves move chyme along", "detail": "Coordinated circular muscle contractions (peristalsis) propel chyme distally. Segmentation contractions mix contents with digestive juices. Transit from duodenum to ileocaecal valve takes 2-6 hours." },
+        { "step": 4, "label": "Nutrients contact villi and brush border", "detail": "As chyme passes over villi, brush border enzymes (sucrase, lactase, peptidases) complete digestion at the mucosal surface. Monomers (glucose, amino acids, fatty acids) are ready for absorption." },
+        { "step": 5, "label": "Absorption into blood capillaries", "detail": "Glucose enters via SGLT1 (sodium-glucose co-transporter) and exits via GLUT2. Amino acids use specific transporters. These enter the villus capillaries and flow to the portal vein → liver → systemic circulation." },
+        { "step": 6, "label": "Fats absorbed into lacteals", "detail": "Fatty acids and monoglycerides diffuse into enterocytes, are re-synthesised into triglycerides, packaged into chylomicrons with apolipoproteins, and exocytosed into lacteals." },
+        { "step": 7, "label": "Nutrients distributed to body", "detail": "Blood-borne nutrients (glucose, amino acids) travel via portal vein to liver for processing. Lacteals drain chylomicrons through lymph to the thoracic duct and into the left subclavian vein, entering systemic circulation." }
+      ]
+    }
+  },
+  {
+    "id": "large_intestine",
+    "name": "Large Intestine",
+    "icon": "🔄",
+    "color": "#C4895A",
+    "system": "digestive",
+    "position": [0.00, -0.20, 0.02],
+    "location": "Peripheral abdomen — frames the small intestine on three sides",
+    "function": "Absorb water and electrolytes from undigested material, form and store faeces, and house gut microbiome.",
+    "description": "The large intestine is 1.5 metres long and 6-9 cm wide. It lacks villi but is rich in goblet cells that secrete mucus for lubrication. The gut microbiome (trillions of bacteria) ferments undigested material, producing short-chain fatty acids (nutrition for colonocytes) and vitamins K and B12.",
+    "components": [
+      { "id": "cecum", "name": "Cecum", "icon": "🔽", "function": "Pouch at the start of the large intestine; receives undigested material from the ileum.", "description": "The cecum is a blind-ended pouch (5-6 cm long). The ileocecal valve opens here. The appendix hangs from its inferior medial wall." },
+      { "id": "appendix", "name": "Appendix", "icon": "📌", "function": "Vestigial finger-like projection; contains lymphoid tissue for immune sampling.", "description": "The appendix is 8-9 cm long. Though considered vestigial, it contains abundant lymphoid tissue and may serve as a reservoir for gut bacteria to repopulate after diarrhoeal illness. Obstruction causes appendicitis." },
+      { "id": "ascending_colon", "name": "Ascending Colon", "icon": "⬆", "function": "Travels up the right side of the abdomen; continues water and electrolyte absorption.", "description": "The ascending colon passes from the cecum up the right side to the right colic (hepatic) flexure beneath the liver. It is retroperitoneal on its posterior surface." },
+      { "id": "transverse_colon", "name": "Transverse Colon", "icon": "➡", "function": "Crosses the abdomen from right to left; most mobile segment of the large intestine.", "description": "The transverse colon is entirely intraperitoneal, suspended by the transverse mesocolon. It passes from the hepatic flexure to the splenic flexure (which is higher). Most of water absorption occurs here." },
+      { "id": "descending_colon", "name": "Descending Colon", "icon": "⬇", "function": "Travels down the left side; solid faeces begin to form as more water is absorbed.", "description": "The descending colon passes from the splenic flexure to the sigmoid colon. It is retroperitoneal. Faecal matter becomes more solid as dehydration continues." },
+      { "id": "sigmoid_colon", "name": "Sigmoid Colon", "icon": "S", "function": "S-shaped segment connecting descending colon to rectum; stores faeces until defecation.", "description": "The sigmoid colon is 35-40 cm long. Its S-shape provides extra holding capacity. Diverticulitis (inflammation of diverticula) most commonly affects the sigmoid colon due to high intraluminal pressure." },
+      { "id": "rectum", "name": "Rectum", "icon": "⬛", "function": "Stores faeces and senses when full, triggering the defecation reflex.", "description": "The rectum is 12-15 cm long. When full, stretch receptors trigger the urge to defecate. It has three transverse folds (rectal valves of Houston) that support the faecal mass." },
+      { "id": "haustra", "name": "Haustra", "icon": "≈", "function": "Pouches in the colon wall that slow transit and mix contents with bacteria.", "description": "Haustra are created by the taeniae coli (three longitudinal muscle bands) drawing up the colon wall. They are characteristic of the large intestine and visible on CT scans. Haustral churning mixes colonic contents." },
+      { "id": "ileocecal_valve", "name": "Ileocecal Valve", "icon": "⊣", "function": "Controls passage of material from ileum to cecum; prevents backflow.", "description": "The ileocecal valve slows transit from the small intestine, allowing more time for absorption. It prevents reflux of colonic bacteria into the small intestine." }
+    ],
+    "simulation": {
+      "name": "Water Absorption and Waste Formation",
+      "totalSteps": 7,
+      "steps": [
+        { "step": 1, "label": "Liquid chyme enters Cecum", "detail": "Approximately 1.5 L/day of semi-liquid chyme enters the cecum through the ileocecal valve. At this point it contains undigested fibre, water, electrolytes, dead bacteria, and epithelial cells." },
+        { "step": 2, "label": "Material moves through Colon", "detail": "Mass movements (high-amplitude peristaltic waves) propel contents through the colon 3-4 times/day, usually after meals (gastrocolic reflex). Haustral churning mixes contents with mucus." },
+        { "step": 3, "label": "Water and electrolytes absorbed", "detail": "The colon absorbs 1.3-1.5 L of water daily via osmosis, reducing liquid chyme to solid faeces. Na⁺ is actively absorbed; water follows. The aldosterone hormone increases Na absorption and water reabsorption in the colon." },
+        { "step": 4, "label": "Gut bacteria ferment fibre", "detail": "Trillions of bacteria (Bacteroides, Firmicutes, Lactobacillus) ferment undigested dietary fibre, producing short-chain fatty acids (acetate, propionate, butyrate). Butyrate is the primary energy source for colonocytes." },
+        { "step": 5, "label": "Faeces become solid", "detail": "As water is absorbed, chyme becomes increasingly solid. Normal faeces contain 75% water and 25% solids (bacteria, undigested fibre, desquamated cells, fats, inorganic salts). Brown colour is due to stercobilin (from bile pigment breakdown)." },
+        { "step": 6, "label": "Faeces move to Rectum", "detail": "Mass movement transports faecal matter from the sigmoid colon into the rectum. As the rectum fills, stretch receptors send signals to the spinal cord, creating the urge to defecate." },
+        { "step": 7, "label": "Defecation reflex — waste eliminated", "detail": "The internal anal sphincter (involuntary) relaxes reflexively. When conditions allow, the external anal sphincter (voluntary) relaxes, intraabdominal pressure increases via Valsalva manoeuvre, and faeces are expelled." }
+      ]
+    }
+  }
+]

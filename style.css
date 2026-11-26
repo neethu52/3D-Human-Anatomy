@@ -1,0 +1,515 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   AnatomiX 3D — Design System v2
+   Dark-mode medical aesthetic · Glassmorphism panels · PBR-ready lighting
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── Design tokens ───────────────────────────────────────────────────────── */
+:root {
+  --bg:          #070912;
+  --bg-mid:      #0c1020;
+  --bg-panel:    rgba(10,14,28,0.88);
+  --border:      rgba(255,255,255,0.07);
+  --border-hi:   rgba(79,195,247,0.25);
+  --text-pri:    #E8ECFF;
+  --text-sec:    #8A97B0;
+  --text-dim:    #4A5568;
+  --accent:      #4FC3F7;
+  --accent-warm: #FFA726;
+  --accent-glow: rgba(79,195,247,0.18);
+  --panel-radius: 12px;
+  --sidebar-w:   240px;
+  --topbar-h:    52px;
+  --font-main:   'Inter', system-ui, sans-serif;
+  --font-brand:  'Orbitron', monospace;
+}
+
+/* ── Reset ───────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text-pri);
+  font-family: var(--font-main);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* ── Loading overlay ─────────────────────────────────────────────────────── */
+#loading-overlay {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 40%, #0d1428 0%, #07090f 100%);
+  transition: opacity 0.5s ease;
+}
+#loading-overlay.fade-out { opacity: 0; pointer-events: none; }
+
+.loading-content {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  text-align: center; padding: 40px;
+}
+
+/* DNA double-helix spinner */
+.dna-spinner {
+  position: relative; width: 48px; height: 56px; margin-bottom: 6px;
+}
+.helix-strand {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--accent);
+  border-bottom-color: #9B59B6;
+  animation: dna-spin 1.2s linear infinite;
+}
+.helix-strand.delay {
+  border-top-color: #FFA726;
+  border-bottom-color: #27AE60;
+  animation-delay: -0.6s;
+  transform: rotateX(60deg);
+}
+@keyframes dna-spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-title {
+  font-family: var(--font-brand);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-pri);
+}
+.loading-sub   { font-size: 12px; color: var(--text-sec); letter-spacing: 0.04em; }
+.loading-credit{ font-size: 10px; color: var(--text-dim);  margin-top: 4px; }
+
+.loading-bar-wrap { width: 220px; }
+.loading-bar-track {
+  height: 3px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden;
+}
+.loading-bar-fill {
+  height: 100%; width: 0;
+  background: linear-gradient(90deg, var(--accent), #9B59B6);
+  transition: width 0.3s ease;
+  border-radius: 2px;
+}
+
+/* ── App shell ───────────────────────────────────────────────────────────── */
+#app {
+  display: flex; flex-direction: column;
+  width: 100%; height: 100%;
+}
+
+/* ── Topbar ──────────────────────────────────────────────────────────────── */
+#topbar {
+  display: flex; align-items: center; gap: 12px;
+  height: var(--topbar-h);
+  padding: 0 14px;
+  background: rgba(7,9,18,0.95);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.topbar-brand {
+  display: flex; align-items: baseline; gap: 6px; flex-shrink: 0;
+}
+.brand-icon   { font-size: 18px; }
+.brand-name   { font-family: var(--font-brand); font-size: 15px; font-weight: 700; letter-spacing: 0.06em; }
+.brand-sub    { font-size: 10px; color: var(--text-dim); display: none; }
+@media (min-width: 1200px) { .brand-sub { display: inline; } }
+
+/* System tabs */
+.sys-tabs {
+  display: flex; gap: 2px; flex: 1; overflow-x: auto; padding: 2px 0;
+  scrollbar-width: none;
+}
+.sys-tabs::-webkit-scrollbar { display: none; }
+
+.sys-tab {
+  padding: 4px 11px;
+  border-radius: 20px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-sec);
+  font-family: var(--font-main);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+.sys-tab:hover  { color: var(--text-pri); background: rgba(255,255,255,0.05); }
+.sys-tab.active {
+  background: rgba(79,195,247,0.12);
+  border-color: var(--border-hi);
+  color: var(--accent);
+}
+
+/* Top-bar action buttons */
+.topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+.action-btn {
+  display: flex; align-items: center; gap: 5px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04);
+  color: var(--text-sec);
+  font-family: var(--font-main);
+  font-size: 11.5px; cursor: pointer;
+  transition: all 0.18s;
+}
+.action-btn svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.action-btn:hover  { color: var(--text-pri); border-color: var(--border-hi); }
+.action-btn.active { color: var(--accent); border-color: var(--border-hi); background: var(--accent-glow); }
+
+/* ── Main content area ───────────────────────────────────────────────────── */
+#main-area {
+  display: flex; flex: 1; overflow: hidden;
+}
+
+/* ── Sidebar shared ──────────────────────────────────────────────────────── */
+#sidebar-left,
+#sidebar-right {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  background: var(--bg-panel);
+  border-color: var(--border);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.08) transparent;
+}
+#sidebar-left  { border-right: 1px solid var(--border); }
+#sidebar-right { border-left: 1px solid var(--border); }
+
+#sidebar-right.hidden { display: none; }
+
+.sidebar-section {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-heading {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.10em;
+  text-transform: uppercase; color: var(--text-sec);
+  margin-bottom: 10px;
+}
+
+/* ── Organ checklist ─────────────────────────────────────────────────────── */
+.organ-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+
+.checklist-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 8px; border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+  border: 1px solid transparent;
+}
+.checklist-item:hover    { background: rgba(255,255,255,0.05); }
+.checklist-item.selected {
+  background: rgba(79,195,247,0.08);
+  border-color: rgba(79,195,247,0.20);
+}
+
+.organ-dot {
+  width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0;
+}
+.organ-label { flex: 1; font-size: 12px; color: var(--text-pri); }
+
+.visibility-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px;
+  border-radius: 6px; border: 1px solid transparent;
+  background: transparent; cursor: pointer;
+  color: var(--text-sec); padding: 0;
+  transition: all 0.15s;
+}
+.visibility-btn:hover { background: rgba(255,255,255,0.08); color: var(--text-pri); }
+.visibility-btn.inactive { opacity: 0.35; }
+
+.eye-icon { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+.show-all-btn {
+  font-size: 10px; padding: 2px 7px;
+  border-radius: 5px; border: 1px solid var(--border);
+  background: transparent; color: var(--text-sec); cursor: pointer;
+  transition: all 0.15s;
+}
+.show-all-btn:hover { color: var(--accent); border-color: var(--border-hi); }
+
+/* ── Layer panel ─────────────────────────────────────────────────────────── */
+.layer-section { background: rgba(0,0,0,0.12); }
+
+.layer-list {
+  display: flex; flex-direction: column; gap: 4px;
+  margin-bottom: 12px;
+}
+
+.layer-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 5px 6px; border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.15s;
+  user-select: none;
+}
+.layer-row:hover { background: rgba(255,255,255,0.05); }
+
+/* Custom checkbox */
+.layer-cb {
+  appearance: none; -webkit-appearance: none;
+  width: 14px; height: 14px; border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.20);
+  background: rgba(255,255,255,0.05);
+  cursor: pointer; flex-shrink: 0;
+  position: relative; transition: all 0.15s;
+}
+.layer-cb:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.layer-cb:checked::after {
+  content: '';
+  position: absolute; top: 1px; left: 4px;
+  width: 4px; height: 7px;
+  border: 1.5px solid #000;
+  border-top: none; border-left: none;
+  transform: rotate(45deg);
+}
+.layer-cb:disabled { opacity: 0.35; cursor: default; }
+
+/* Layer colour dots */
+.layer-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.skin-dot        { background: #a8c0d8; box-shadow: 0 0 5px rgba(168,192,216,0.5); }
+.skeleton-dot    { background: #E8E0CC; box-shadow: 0 0 5px rgba(232,224,204,0.5); }
+.organ-dot-layer { background: #E74C3C; box-shadow: 0 0 5px rgba(231,76,60,0.5);   }
+.nerve-dot       { background: #EDE8C0; box-shadow: 0 0 5px rgba(237,232,192,0.5); }
+.circ-dot        { background: #3498DB; box-shadow: 0 0 5px rgba(52,152,219,0.5);  }
+
+.layer-label { font-size: 12px; color: var(--text-pri); flex: 1; }
+
+.badge-soon {
+  font-size: 9px; padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.08);
+  color: var(--text-dim);
+  margin-left: 2px;
+}
+
+/* Mode buttons (X-Ray, Pause Animations) */
+.mode-btns { display: flex; flex-direction: column; gap: 6px; }
+
+.mode-btn {
+  width: 100%; padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04);
+  color: var(--text-sec);
+  font-family: var(--font-main);
+  font-size: 11.5px; font-weight: 500;
+  cursor: pointer; text-align: left;
+  transition: all 0.18s;
+}
+.mode-btn:hover { color: var(--text-pri); border-color: var(--border-hi); }
+.mode-btn.active, .mode-btn#btn-xray.active {
+  background: rgba(155,89,182,0.15);
+  border-color: rgba(155,89,182,0.40);
+  color: #C39BD3;
+}
+.mode-btn.paused {
+  background: rgba(231,76,60,0.12);
+  border-color: rgba(231,76,60,0.30);
+  color: #E98080;
+}
+
+/* ── Camera presets ──────────────────────────────────────────────────────── */
+.preset-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5px; margin-bottom: 10px;
+}
+.preset-btn:last-child { grid-column: span 2; }
+
+.preset-btn {
+  padding: 6px; border-radius: 7px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.03);
+  color: var(--text-sec);
+  font-family: var(--font-main);
+  font-size: 11px; cursor: pointer;
+  transition: all 0.15s;
+}
+.preset-btn:hover { color: var(--accent); border-color: var(--border-hi); background: var(--accent-glow); }
+
+.key-hints {
+  display: flex; flex-wrap: wrap; gap: 4px;
+  padding-top: 4px;
+}
+.key-hints span {
+  font-size: 9.5px; color: var(--text-dim);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  border-radius: 4px; padding: 1px 5px;
+}
+
+/* ── Canvas container ────────────────────────────────────────────────────── */
+#canvas-container {
+  flex: 1; position: relative; overflow: hidden;
+  background: #070912;
+}
+
+#three-canvas {
+  display: block; width: 100%; height: 100%;
+}
+
+/* ── Progress bar (inside canvas, top edge) ──────────────────────────────── */
+#progress-bar {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 20;
+  height: 3px;
+  background: rgba(0,0,0,0.3);
+  transition: opacity 0.5s ease;
+}
+#progress-fill {
+  height: 100%; width: 0;
+  background: linear-gradient(90deg, var(--accent), #9B59B6, #FFA726);
+  transition: width 0.3s ease;
+  box-shadow: 0 0 8px var(--accent);
+}
+
+/* ── Hover tooltip ───────────────────────────────────────────────────────── */
+#hover-tooltip {
+  position: absolute; z-index: 30;
+  pointer-events: none;
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: rgba(10,14,28,0.90);
+  border: 1px solid var(--border-hi);
+  color: var(--accent);
+  font-size: 12px; font-weight: 500;
+  backdrop-filter: blur(6px);
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+  transition: opacity 0.1s;
+}
+#hover-tooltip.hidden { display: none; }
+
+/* ── Right sidebar — shared panel styles ─────────────────────────────────── */
+#sidebar-right {
+  display: flex; flex-direction: column;
+  padding: 16px 14px; gap: 0;
+}
+
+.close-btn {
+  align-self: flex-end;
+  width: 26px; height: 26px;
+  border-radius: 50%; border: 1px solid var(--border);
+  background: rgba(255,255,255,0.05);
+  color: var(--text-sec); font-size: 12px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s; margin-bottom: 8px; flex-shrink: 0;
+}
+.close-btn:hover { color: var(--text-pri); border-color: var(--border-hi); }
+
+/* System/category badge */
+.organ-system-badge {
+  display: inline-flex; align-items: center;
+  padding: 3px 10px; border-radius: 20px;
+  border: 1px solid;
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 10px; align-self: flex-start;
+}
+
+/* Nerve category badge tints */
+/* CNS → green, PNS → blue, Autonomic → purple set via JS inline style */
+
+.organ-icon-large {
+  font-size: 36px; line-height: 1;
+  margin-bottom: 6px;
+}
+
+.organ-name {
+  font-size: 16px; font-weight: 700;
+  color: var(--text-pri);
+  margin-bottom: 14px;
+  line-height: 1.3;
+}
+
+.info-block { margin-bottom: 12px; }
+.info-label {
+  font-size: 9.5px; font-weight: 600;
+  letter-spacing: 0.10em; text-transform: uppercase;
+  color: var(--text-dim); margin-bottom: 4px;
+}
+.info-text {
+  font-size: 12px; color: var(--text-sec); line-height: 1.6;
+}
+.info-text.nerve-list {
+  color: #EDE8C0;
+  font-size: 11.5px;
+}
+
+/* Panel action buttons */
+.panel-actions { display: flex; gap: 6px; margin-top: 6px; }
+
+.panel-btn {
+  flex: 1; padding: 8px;
+  border-radius: 8px; border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04);
+  color: var(--text-sec); font-size: 11.5px; font-weight: 500;
+  cursor: pointer; transition: all 0.18s;
+}
+.panel-btn:hover { color: var(--text-pri); border-color: var(--border-hi); }
+.panel-btn.primary {
+  background: rgba(79,195,247,0.12);
+  border-color: var(--border-hi);
+  color: var(--accent);
+}
+.panel-btn.primary:hover {
+  background: rgba(79,195,247,0.20);
+}
+
+/* Nerve info content — same layout, hidden by default */
+#nerve-info-content { display: flex; flex-direction: column; }
+#nerve-info-content.hidden { display: none; }
+#organ-info-content.hidden { display: none; }
+
+/* ── FPS badge ───────────────────────────────────────────────────────────── */
+.fps-badge {
+  font-family: var(--font-brand);
+  font-size: 10px; font-weight: 600;
+  padding: 3px 8px; border-radius: 6px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04);
+  color: var(--text-dim);
+  letter-spacing: 0.04em;
+  min-width: 60px; text-align: center;
+  transition: color 0.3s, border-color 0.3s;
+}
+.fps-badge.good   { color: #2ECC71; border-color: rgba(46,204,113,0.30); }
+.fps-badge.medium { color: #F39C12; border-color: rgba(243,156,18,0.30); }
+.fps-badge.low    { color: #E74C3C; border-color: rgba(231,76,60,0.30);  }
+
+/* ── Accent colour ───────────────────────────────────────────────────────── */
+.accent { color: var(--accent); }
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.10); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.18); }
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  :root { --sidebar-w: 196px; }
+  .brand-name { font-size: 13px; }
+  .sys-tab { padding: 4px 8px; font-size: 10.5px; }
+}
+@media (max-width: 680px) {
+  #sidebar-left { display: none; }
+  :root { --sidebar-w: 220px; }
+}
+
+/* ── Utility ─────────────────────────────────────────────────────────────── */
+.hidden { display: none !important; }

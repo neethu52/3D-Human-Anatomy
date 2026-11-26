@@ -1,0 +1,101 @@
+[
+  {
+    "id": "heart",
+    "name": "Heart",
+    "system": "cardiovascular",
+    "color": "#C0392B",
+    "icon": "❤",
+    "position": [-0.07, 0.30, 0.05],
+    "function": "Pumps oxygenated blood to the body and deoxygenated blood to the lungs, maintaining continuous circulation.",
+    "description": "The heart is a muscular organ roughly the size of a fist, located slightly left of centre in the chest cavity (mediastinum). It is divided into four chambers: the right and left atria (upper chambers) and the right and left ventricles (lower chambers). The left ventricle is the most muscular chamber, responsible for pumping oxygenated blood into the aorta and throughout the body. An adult heart beats 60–100 times per minute and pumps approximately 5 litres of blood per minute at rest.",
+    "location": "Mediastinum, slightly left of the midline, between the two lungs"
+  },
+  {
+    "id": "brain",
+    "name": "Brain",
+    "system": "nervous",
+    "color": "#D5BDBA",
+    "icon": "🧠",
+    "position": [0.0, 0.84, 0.0],
+    "function": "Controls thought, memory, emotion, motor function, sensory processing, and all involuntary body processes.",
+    "description": "The brain is the most complex organ in the human body, containing approximately 86 billion neurons. It is divided into the cerebrum (largest part, responsible for higher cognitive functions), the cerebellum (coordinates movement and balance), and the brainstem (controls involuntary functions like breathing and heart rate). The two cerebral hemispheres are connected by the corpus callosum and are covered by the wrinkled cerebral cortex. The brain weighs approximately 1.4 kg in adults.",
+    "location": "Enclosed within the cranium (skull), protected by the meninges and cerebrospinal fluid"
+  },
+  {
+    "id": "left_lung",
+    "name": "Left Lung",
+    "system": "respiratory",
+    "color": "#E8A98A",
+    "icon": "🫁",
+    "position": [-0.21, 0.33, 0.0],
+    "function": "Facilitates gas exchange — absorbing oxygen into the blood and expelling carbon dioxide during exhalation.",
+    "description": "The left lung is slightly smaller than the right because it accommodates the cardiac notch where the heart sits. It is divided into two lobes — the upper (superior) lobe and the lower (inferior) lobe — separated by the oblique fissure. Each lung is covered by a pleural membrane and contains millions of tiny air sacs called alveoli where gas exchange occurs. The left lung receives deoxygenated blood from the right ventricle via the pulmonary artery.",
+    "location": "Left side of the thoracic cavity, flanking the heart, above the diaphragm"
+  },
+  {
+    "id": "right_lung",
+    "name": "Right Lung",
+    "system": "respiratory",
+    "color": "#E8A98A",
+    "icon": "🫁",
+    "position": [0.22, 0.35, 0.0],
+    "function": "Facilitates gas exchange — absorbing oxygen into the blood and expelling carbon dioxide during exhalation.",
+    "description": "The right lung is larger than the left lung and is divided into three lobes — the upper (superior), middle, and lower (inferior) lobes — separated by the horizontal and oblique fissures. It is broader but shorter than the left lung, as the diaphragm rises higher on the right due to the liver beneath it. Together, both lungs have a combined total capacity of approximately 6 litres. The alveolar surface area across both lungs is roughly 70 m².",
+    "location": "Right side of the thoracic cavity, above the liver, beside the heart"
+  },
+  {
+    "id": "liver",
+    "name": "Liver",
+    "system": "digestive",
+    "color": "#7B241C",
+    "icon": "🫀",
+    "position": [0.16, 0.10, 0.02],
+    "function": "Detoxifies blood, produces bile for fat digestion, synthesises proteins, and stores glycogen for energy regulation.",
+    "description": "The liver is the largest solid organ in the body, weighing approximately 1.5 kg in adults. It has two main lobes (right and left) and receives a dual blood supply from the hepatic artery (oxygenated) and the portal vein (nutrient-rich blood from the digestive tract). The liver performs over 500 vital functions, including metabolising nutrients, producing clotting factors, breaking down toxins and drugs, and producing approximately 500–1000 mL of bile per day.",
+    "location": "Upper right quadrant of the abdomen, beneath the diaphragm, above the stomach"
+  },
+  {
+    "id": "left_kidney",
+    "name": "Left Kidney",
+    "system": "urinary",
+    "color": "#922B21",
+    "icon": "🫘",
+    "position": [-0.20, 0.02, -0.10],
+    "function": "Filters waste products and excess fluids from the blood, regulates electrolytes and blood pressure, and produces urine.",
+    "description": "The kidneys are bean-shaped organs approximately 10–12 cm long. The left kidney is positioned slightly higher than the right because the liver occupies space on the right side. Each kidney contains about one million filtering units called nephrons. Blood is filtered at a rate of approximately 180 litres per day, though only about 1–2 litres become urine. The kidneys also regulate the body's salt, potassium, and acid balance, and produce hormones including erythropoietin and renin.",
+    "location": "Retroperitoneal space, flanking the spine at vertebral levels T12–L3 (left side)"
+  },
+  {
+    "id": "right_kidney",
+    "name": "Right Kidney",
+    "system": "urinary",
+    "color": "#922B21",
+    "icon": "🫘",
+    "position": [0.20, -0.01, -0.10],
+    "function": "Filters waste products and excess fluids from the blood, regulates electrolytes and blood pressure, and produces urine.",
+    "description": "The right kidney sits slightly lower than the left due to the liver above it. It filters the same volume of blood and performs identical functions to the left kidney. Each kidney is supplied by a renal artery branching directly from the aorta, and drained by the renal vein into the inferior vena cava. The adrenal (suprarenal) glands sit atop each kidney, though they are functionally distinct organs belonging to the endocrine system.",
+    "location": "Retroperitoneal space, slightly lower than the left kidney, below the liver (right side)"
+  },
+  {
+    "id": "stomach",
+    "name": "Stomach",
+    "system": "digestive",
+    "color": "#F0A58F",
+    "icon": "🫃",
+    "position": [-0.10, 0.07, 0.04],
+    "function": "Stores and mechanically and chemically breaks down ingested food using gastric acid and digestive enzymes.",
+    "description": "The stomach is a J-shaped muscular organ that connects the oesophagus to the small intestine. Its inner lining (mucosa) contains gastric glands that secrete hydrochloric acid (HCl) and pepsinogen, which together begin protein digestion. The stomach's muscular walls churn food into a semi-liquid mixture called chyme. An empty stomach holds about 75 mL but can expand to 1–1.5 litres after a meal. Food typically remains in the stomach for 2–4 hours before entering the duodenum.",
+    "location": "Upper left abdomen, below the diaphragm, between the oesophagus and the small intestine"
+  },
+  {
+    "id": "small_intestine",
+    "name": "Small Intestine",
+    "system": "digestive",
+    "color": "#F5CBA7",
+    "icon": "〰",
+    "position": [0.0, -0.22, 0.03],
+    "function": "Absorbs nutrients — carbohydrates, proteins, fats, vitamins, and minerals — from digested food into the bloodstream.",
+    "description": "Despite its name, the small intestine is the longest section of the digestive tract, measuring 6–7 metres in adults. It is divided into three sections: the duodenum (25 cm, receives bile and pancreatic enzymes), the jejunum (~2.5 m, primary nutrient absorption), and the ileum (~3.5 m, absorbs bile acids and vitamin B12). Its inner surface is covered in finger-like villi and microvilli, increasing the absorptive surface area to approximately 250 m² — the size of a tennis court.",
+    "location": "Central and lower abdomen, coiled within the peritoneal cavity, framed by the large intestine"
+  }
+]
