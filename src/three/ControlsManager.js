@@ -17,12 +17,16 @@ export class ControlsManager {
     this.raycaster = new THREE.Raycaster();
     this.pointer   = new THREE.Vector2();
 
-    // Callbacks — set by main.js
+    // Callbacks — set by React context / main
     this.onOrganSelected   = null;
     this.onOrganHovered    = null;
     this.onOrganDeselected = null;
     this.onNerveSelected   = null;
     this.onNerveHovered    = null;
+    this.onBoneSelected    = null;
+    this.onBoneHovered     = null;
+    this.onMuscleSelected  = null;
+    this.onMuscleHovered   = null;
 
     // Nerves reference (set after NervesManager.build())
     this._nervesManager = null;
@@ -112,15 +116,19 @@ export class ControlsManager {
     this.raycaster.setFromCamera(this.pointer, this.scene.getCamera());
 
     // Gather all pickable objects
-    const organs = this.scene.getPickableOrgans();
-    const nerves = this._nervesManager?.getPickable() ?? [];
-    const all    = [...organs, ...nerves];
+    const organs  = this.scene.getPickableOrgans?.() ?? [];
+    const nerves  = this._nervesManager?.getPickable?.() ?? [];
+    const bones   = this.scene.getPickableBones?.() ?? [];
+    const muscles = this.scene.getPickableMuscles?.() ?? [];
+    const all     = [...organs, ...nerves, ...bones, ...muscles];
 
     const hits = this.raycaster.intersectObjects(all, false);
     for (const hit of hits) {
-      const { isOrgan, organId, isNerve, nerveId } = hit.object.userData;
+      const { isOrgan, organId, isNerve, nerveId, isBone, boneId, isMuscle, muscleId } = hit.object.userData;
       if (isOrgan && organId) return { type: 'organ', id: organId };
       if (isNerve && nerveId) return { type: 'nerve', id: nerveId };
+      if (isBone && boneId) return { type: 'bone', id: boneId };
+      if (isMuscle && muscleId) return { type: 'muscle', id: muscleId };
     }
     return null;
   }
@@ -133,6 +141,8 @@ export class ControlsManager {
     }
     if (hit.type === 'organ') this.onOrganSelected?.(hit.id);
     if (hit.type === 'nerve') this.onNerveSelected?.(hit.id);
+    if (hit.type === 'bone') this.onBoneSelected?.(hit.id);
+    if (hit.type === 'muscle') this.onMuscleSelected?.(hit.id);
   }
 
   _handleHover(e) {
@@ -142,12 +152,28 @@ export class ControlsManager {
     if (hit?.type === 'organ') {
       this.onOrganHovered?.(hit.id);
       this.onNerveHovered?.(null);
+      this.onBoneHovered?.(null);
+      this.onMuscleHovered?.(null);
     } else if (hit?.type === 'nerve') {
       this.onNerveHovered?.(hit.id);
       this.onOrganHovered?.(null);
+      this.onBoneHovered?.(null);
+      this.onMuscleHovered?.(null);
+    } else if (hit?.type === 'bone') {
+      this.onBoneHovered?.(hit.id);
+      this.onOrganHovered?.(null);
+      this.onNerveHovered?.(null);
+      this.onMuscleHovered?.(null);
+    } else if (hit?.type === 'muscle') {
+      this.onMuscleHovered?.(hit.id);
+      this.onOrganHovered?.(null);
+      this.onNerveHovered?.(null);
+      this.onBoneHovered?.(null);
     } else {
       this.onOrganHovered?.(null);
       this.onNerveHovered?.(null);
+      this.onBoneHovered?.(null);
+      this.onMuscleHovered?.(null);
     }
   }
 

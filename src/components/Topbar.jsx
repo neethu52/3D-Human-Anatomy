@@ -51,6 +51,10 @@ export default function Topbar() {
     if (next !== undefined) setAutoRotate(next);
   }
 
+  function handleBloodToggle() {
+    setLayers(l => ({ ...l, circulatory: !l.circulatory }));
+  }
+
   return (
     <div className="topbar">
       {/* Brand */}
@@ -109,6 +113,14 @@ export default function Topbar() {
           title="360° Auto-Rotate"
         >
           🔄 Rotate
+        </button>
+        <button
+          className={`action-btn ${layers.circulatory ? 'active' : ''}`}
+          onClick={handleBloodToggle}
+          title="Toggle blood circulation & vessels"
+          style={{ color: layers.circulatory ? '#ff5566' : undefined }}
+        >
+          🩸 Blood
         </button>
         <button className={`action-btn ${xrayMode ? 'active' : ''}`} onClick={() => setXrayMode(x => !x)} title="X-Ray mode">
           🔬 X-Ray

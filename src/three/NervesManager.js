@@ -30,6 +30,8 @@ const HIGHLIGHT_EMISSIVE_INT = 0.55;
 const DIM_OPACITY         = 0.18;
 const NORMAL_OPACITY      = 0.90;
 
+const _tempNervePos = new THREE.Vector3();
+
 export class NervesManager {
   /**
    * @param {object}   scene       SceneManager instance (must expose addToLayer)
@@ -149,8 +151,8 @@ export class NervesManager {
 
       // Pulse travels 0→1 along curve, then resets
       const rawT  = ((t * speed + phase) % 1 + 1) % 1;
-      const pos   = obj.curve.getPoint(rawT);
-      obj.pulse.position.copy(pos);
+      obj.curve.getPoint(rawT, _tempNervePos);
+      obj.pulse.position.copy(_tempNervePos);
 
       if (this._pulsing) {
         // Fade pulse in and out at both ends of the curve

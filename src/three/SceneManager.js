@@ -15,7 +15,8 @@
 
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildBodySilhouette, buildAllOrgans, buildSkeleton } from './OrganBuilder.js';
+import { buildBodySilhouette, buildAllOrgans, buildSkeleton, buildMuscularSystem, buildBloodVessels } from './OrganBuilder.js';
+import { BloodFlow } from './BloodFlow.js';
 
 export class SceneManager {
   /**
@@ -30,6 +31,8 @@ export class SceneManager {
     this.materialFactory = materialFactory;
     this.organMeshMap    = {};
     this.pickableOrgans  = [];
+    this.pickableBones   = [];
+    this.pickableMuscles = [];
     this.selectedId      = null;
     this.hoveredId       = null;
     this._updateFns      = [];
@@ -43,11 +46,14 @@ export class SceneManager {
     this._xrayMode     = false;
     this._clock        = new THREE.Clock();
     this._nervesManager = null;
+    this._bloodFlow    = null;
+    this._heartPhase   = 0;   // 0–2π heartbeat phase for blood pulse
 
     // Layer groups
     this.layers = {
       skin:        new THREE.Group(),
       skeleton:    new THREE.Group(),
+      muscles:     new THREE.Group(),
       organs:      new THREE.Group(),
       nerves:      new THREE.Group(),
       circulatory: new THREE.Group(),
@@ -62,13 +68,17 @@ export class SceneManager {
   // ── Renderer ─────────────────────────────────────────────────────────────
 
   _initRenderer() {
-    this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: true });
+    this.renderer = new THREE.WebGLRenderer({
+      canvas: this.canvas,
+      antialias: true,
+      powerPreference: 'high-performance',
+    });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.8));
     this.renderer.setSize(this.canvas.clientWidth, this.canvas.clientHeight);
     this.renderer.shadowMap.enabled  = true;
     this.renderer.shadowMap.type     = THREE.PCFSoftShadowMap;
     this.renderer.toneMapping        = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.10;
+    this.renderer.toneMappingExposure = 1.15;
     this.renderer.outputColorSpace   = THREE.SRGBColorSpace;
   }
 
@@ -131,38 +141,48 @@ export class SceneManager {
   }
 
   _addLights() {
-    // Ambient — soft fill
-    this.scene.add(new THREE.AmbientLight(0xffffff, 0.28));
+    // Ambient — soft warm fill
+    this.scene.add(new THREE.AmbientLight(0xfff8f0, 0.30));
 
-    // Key light (top-right-front) — casts shadows
-    const key = new THREE.DirectionalLight(0xfff4e0, 1.20);
-    key.position.set(1.8, 3.0, 2.2);
+    // Key light (top-right-front, warm) — casts shadows
+    const key = new THREE.DirectionalLight(0xfff2d8, 1.35);
+    key.position.set(2.0, 3.2, 2.5);
     key.castShadow = true;
     key.shadow.mapSize.set(1024, 1024);
     key.shadow.camera.near   = 0.5;
     key.shadow.camera.far    = 20;
-    key.shadow.camera.left   = key.shadow.camera.bottom = -2;
-    key.shadow.camera.right  = key.shadow.camera.top    =  2;
-    key.shadow.bias          = -0.0005;
+    key.shadow.camera.left   = key.shadow.camera.bottom = -2.5;
+    key.shadow.camera.right  = key.shadow.camera.top    =  2.5;
+    key.shadow.bias          = -0.0004;
     this.scene.add(key);
 
-    // Fill — cool left side
-    const fill = new THREE.DirectionalLight(0xc0d8ff, 0.42);
-    fill.position.set(-2.5, 1.0, 1.0);
+    // Fill — cool blue-left side
+    const fill = new THREE.DirectionalLight(0xb0ccff, 0.48);
+    fill.position.set(-2.8, 1.2, 1.2);
     this.scene.add(fill);
 
-    // Hemisphere (sky/ground)
-    this.scene.add(new THREE.HemisphereLight(0x334466, 0x1a0808, 0.28));
+    // Hemisphere (sky blue / ground warm)
+    this.scene.add(new THREE.HemisphereLight(0x445577, 0x2a1808, 0.32));
 
     // Rim/back — separates body from background
-    const rim = new THREE.DirectionalLight(0x7799cc, 0.35);
-    rim.position.set(0, -0.5, -4);
+    const rim = new THREE.DirectionalLight(0x6688bb, 0.38);
+    rim.position.set(0, -0.5, -4.5);
     this.scene.add(rim);
 
-    // Warm chest glow (heart area)
-    const glow = new THREE.PointLight(0xff3311, 0.14, 1.5, 2);
-    glow.position.set(-0.07, 0.30, 0.15);
-    this.scene.add(glow);
+    // Warm heart / chest glow (pulsing in render loop)
+    this._heartGlow = new THREE.PointLight(0xff3311, 0.20, 1.8, 2);
+    this._heartGlow.position.set(-0.07, 0.32, 0.18);
+    this.scene.add(this._heartGlow);
+
+    // Brain glow (subtle cool)
+    const brainGlow = new THREE.PointLight(0x88aaff, 0.10, 0.8, 2);
+    brainGlow.position.set(0, 0.78, 0.12);
+    this.scene.add(brainGlow);
+
+    // Under-lighting (medical table feel)
+    const under = new THREE.DirectionalLight(0x334466, 0.18);
+    under.position.set(0, -4, 1);
+    this.scene.add(under);
   }
 
   // ── Async scene population (called from main.js after renderer ready) ────
@@ -177,6 +197,32 @@ export class SceneManager {
     // Skeleton layer
     const skeletonGroup = buildSkeleton();
     this.layers.skeleton.add(skeletonGroup);
+    this.pickableBones = [];
+    skeletonGroup.traverse(c => {
+      if (c.isMesh && (c.userData.isBone || c.parent?.userData.isBone)) {
+        if (!c.userData.boneId && c.parent?.userData.boneId) {
+          c.userData.isBone = true;
+          c.userData.boneId = c.parent.userData.boneId;
+          c.userData.boneName = c.parent.userData.boneName;
+        }
+        this.pickableBones.push(c);
+      }
+    });
+
+    // Muscles layer
+    const muscleGroup = buildMuscularSystem();
+    this.layers.muscles.add(muscleGroup);
+    this.pickableMuscles = [];
+    muscleGroup.traverse(c => {
+      if (c.isMesh && (c.userData.isMuscle || c.parent?.userData.isMuscle)) {
+        if (!c.userData.muscleId && c.parent?.userData.muscleId) {
+          c.userData.isMuscle = true;
+          c.userData.muscleId = c.parent.userData.muscleId;
+          c.userData.muscleName = c.parent.userData.muscleName;
+        }
+        this.pickableMuscles.push(c);
+      }
+    });
 
     // Organs layer (async — creates PBR materials)
     this.organMeshMap = await buildAllOrgans(this.organData, this.materialFactory);
@@ -194,6 +240,15 @@ export class SceneManager {
     this._heartGroup         = this.organMeshMap['heart']?.group      ?? null;
     this._lungGroups.left    = this.organMeshMap['left_lung']?.group  ?? null;
     this._lungGroups.right   = this.organMeshMap['right_lung']?.group ?? null;
+
+    // Blood vessel geometry layer
+    const vesselGroup = buildBloodVessels();
+    this.layers.circulatory.add(vesselGroup);
+    this.layers.circulatory.visible = true;   // show by default
+
+    // Animated blood particle flow
+    this._bloodFlow = new BloodFlow(this.scene);
+    this._bloodFlow.build();
   }
 
   // ── Layer management ─────────────────────────────────────────────────────
@@ -206,6 +261,9 @@ export class SceneManager {
   /** Show or hide a named layer (alias used by React context). */
   setLayerVisible(layerName, visible) {
     if (this.layers[layerName]) this.layers[layerName].visible = visible;
+    if (layerName === 'circulatory') {
+      this._bloodFlow?.setVisible(visible);
+    }
   }
   setLayer(key, visible) { this.setLayerVisible(key, visible); }
 
@@ -241,9 +299,12 @@ export class SceneManager {
 
   /** Move camera close to an internal component position (best-effort). */
   focusComponent(organId, componentId) {
-    // We don't have sub-mesh positions yet; fall back to isolate the parent organ
-    const orbitCtrl = this._orbitRef;
-    this.isolateOrgan(organId, orbitCtrl);
+    if (this.internalAnatomy) {
+      this.internalAnatomy.focus(organId, componentId);
+    } else {
+      const orbitCtrl = this._orbitRef;
+      this.isolateOrgan(organId, orbitCtrl);
+    }
   }
 
   /** Store orbit reference so isolateOrgan can be called without it. */
@@ -282,14 +343,19 @@ export class SceneManager {
   _animateHeartbeat(nowMs) {
     if (!this._heartGroup) return;
     const bpm    = 72;
-    const period = (60 / bpm) * 1000; // ms
+    const period = (60 / bpm) * 1000;
     const t      = (nowMs % period) / period;
-    // Systole quick expand → diastole slow contract
     let s;
-    if      (t < 0.12) s = 1.0 + (t / 0.12) * 0.065;
-    else if (t < 0.28) s = 1.065 - ((t - 0.12) / 0.16) * 0.065;
+    if      (t < 0.12) s = 1.0 + (t / 0.12) * 0.068;
+    else if (t < 0.28) s = 1.068 - ((t - 0.12) / 0.16) * 0.068;
     else               s = 1.0;
     this._heartGroup.scale.setScalar(s);
+    this._heartPhase = t * Math.PI * 2;   // expose phase for blood pulse
+
+    // Heart glow pulses with beat
+    if (this._heartGlow) {
+      this._heartGlow.intensity = 0.12 + (s - 1.0) * 4.0;
+    }
   }
 
   _animateBreathing(nowMs) {
@@ -330,6 +396,7 @@ export class SceneManager {
       this._nervesManager?.update(delta, now);
       this._simEngine?.update(delta);
       this._connected?.update(delta);
+      this._bloodFlow?.update(delta, this._heartPhase);
 
       for (const fn of this._updateFns) fn(now);
 
@@ -395,6 +462,7 @@ export class SceneManager {
   }
 
   _animateCam(endPos, endTarget, orbit, dur = 650) {
+    if (this._camAnimRaf) cancelAnimationFrame(this._camAnimRaf);
     const sp = this.camera.position.clone(), st = orbit.target.clone(), t0 = performance.now();
     const tick = now => {
       const r = Math.min((now - t0) / dur, 1);
@@ -402,9 +470,13 @@ export class SceneManager {
       this.camera.position.lerpVectors(sp, endPos, e);
       orbit.target.lerpVectors(st, endTarget, e);
       orbit.update();
-      if (r < 1) requestAnimationFrame(tick);
+      if (r < 1) {
+        this._camAnimRaf = requestAnimationFrame(tick);
+      } else {
+        this._camAnimRaf = null;
+      }
     };
-    requestAnimationFrame(tick);
+    this._camAnimRaf = requestAnimationFrame(tick);
   }
 
   // ── Organ visual state ────────────────────────────────────────────────────
@@ -495,9 +567,78 @@ export class SceneManager {
 
   // ── Accessors ─────────────────────────────────────────────────────────────
 
-  getCamera()    { return this.camera; }
-  getRenderer()  { return this.renderer; }
-  getScene()     { return this.scene; }
-  getPickableOrgans() { return this.pickableOrgans; }
-  getOrganData(id)    { return this.organData.find(o => o.id === id); }
+  getCamera()         { return this.camera; }
+  getRenderer()       { return this.renderer; }
+  getScene()          { return this.scene; }
+  getPickableOrgans()  { return this.pickableOrgans; }
+  getPickableBones()   { return this.pickableBones; }
+  getPickableMuscles() { return this.pickableMuscles; }
+  getOrganData(id)     { return this.organData.find(o => o.id === id); }
+
+  // ── Blood Circulation Controls ──────────────────────────────────────────
+  setBloodSpeed(speed) {
+    this._bloodFlow?.setSpeed(speed);
+  }
+
+  setBloodFilter(filter) {
+    this._bloodFlow?.setFilter(filter);
+  }
+
+  toggleBloodPlay() {
+    return this._bloodFlow?.toggle();
+  }
+
+  focusPulmonary(orbit) {
+    const o = orbit ?? this._orbitRef;
+    if (o) {
+      // Zoom into thoracic heart-lung pulmonary circuit
+      this._animateCam(
+        new THREE.Vector3(0, 0.35, 1.35),
+        new THREE.Vector3(0, 0.35, 0),
+        o,
+        650
+      );
+    }
+  }
+
+  focusSystemic(orbit) {
+    const o = orbit ?? this._orbitRef;
+    if (o) {
+      // Full body view of systemic circulation
+      this._animateCam(
+        this.defaultCamPos.clone(),
+        this.defaultCamTarget.clone(),
+        o,
+        650
+      );
+    }
+  }
+
+  selectBone(boneId) {
+    this.selectedId = boneId;
+    for (const mesh of this.pickableBones) {
+      if (mesh.userData.boneId === boneId) {
+        mesh.material.emissive.set('#FFA726');
+        mesh.material.emissiveIntensity = 0.45;
+      } else {
+        mesh.material.emissive.set(0x191610);
+        mesh.material.emissiveIntensity = 0.08;
+      }
+      mesh.material.needsUpdate = true;
+    }
+  }
+
+  selectMuscle(muscleId) {
+    this.selectedId = muscleId;
+    for (const mesh of this.pickableMuscles) {
+      if (mesh.userData.muscleId === muscleId) {
+        mesh.material.emissive.set('#FF7043');
+        mesh.material.emissiveIntensity = 0.55;
+      } else {
+        mesh.material.emissive.set(0x280808);
+        mesh.material.emissiveIntensity = 0.12;
+      }
+      mesh.material.needsUpdate = true;
+    }
+  }
 }

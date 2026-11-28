@@ -10,6 +10,8 @@
 
 import * as THREE from 'three';
 
+const _tempPt = new THREE.Vector3();
+
 /**
  * A single flow — particles moving from start → end along a Catmull-Rom curve.
  * @typedef {{ start: THREE.Vector3, end: THREE.Vector3, color: THREE.Color, speed: number, count: number }} FlowDef
@@ -102,10 +104,10 @@ export class ParticleFlow {
       // Advance each particle
       ts[i] = (ts[i] + speed * delta) % 1.0;
 
-      const pt = curve.getPoint(ts[i]);
-      positions[i * 3]     = pt.x;
-      positions[i * 3 + 1] = pt.y;
-      positions[i * 3 + 2] = pt.z;
+      curve.getPoint(ts[i], _tempPt);
+      positions[i * 3]     = _tempPt.x;
+      positions[i * 3 + 1] = _tempPt.y;
+      positions[i * 3 + 2] = _tempPt.z;
     }
 
     geometry.attributes.position.needsUpdate = true;

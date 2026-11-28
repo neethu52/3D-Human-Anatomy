@@ -7,6 +7,7 @@ import { ControlsManager } from '../three/ControlsManager.js';
 import { MaterialFactory } from '../three/MaterialFactory.js';
 import { SimulationEngine }  from '../three/SimulationEngine.js';
 import { ConnectedSystems }  from '../three/ConnectedSystems.js';
+import { InternalAnatomy }   from '../three/InternalAnatomy.js';
 
 export default function ThreeCanvas() {
   const canvasRef   = useRef(null);
@@ -14,9 +15,10 @@ export default function ThreeCanvas() {
 
   const {
     organData, nerveData,
-    sceneRef, controlsRef, nervesRef, simEngineRef, connectedRef,
+    sceneRef, controlsRef, nervesRef, simEngineRef, internalRef, connectedRef,
     setIsLoaded, setFps, setSimState,
-    onOrganSelected, onNerveSelected, onOrganHovered, onOrganDeselected,
+    onOrganSelected, onNerveSelected, onBoneSelected, onMuscleSelected,
+    onOrganHovered, onBoneHovered, onMuscleHovered, onOrganDeselected,
   } = useAnatomy();
 
   const handleMouseMove = useCallback((e) => {
@@ -53,6 +55,10 @@ export default function ThreeCanvas() {
       controls.onOrganDeselected = onOrganDeselected;
       controls.onNerveSelected   = onNerveSelected;
       controls.onNerveHovered    = (nId) => {};   // tooltip via onOrganHovered pattern
+      controls.onBoneSelected    = onBoneSelected;
+      controls.onBoneHovered     = onBoneHovered;
+      controls.onMuscleSelected  = onMuscleSelected;
+      controls.onMuscleHovered   = onMuscleHovered;
 
       /* Simulation engine */
       const simEng = new SimulationEngine(scene, organData);
@@ -61,12 +67,17 @@ export default function ThreeCanvas() {
       /* Connected systems */
       const conn = new ConnectedSystems(scene, nerves);
 
+      /* Internal anatomy manager */
+      const internal = new InternalAnatomy(scene);
+      scene.internalAnatomy = internal;
+
       /* Store refs */
       sceneRef.current     = scene;
       nervesRef.current    = nerves;
       controlsRef.current  = controls;
       simEngineRef.current = simEng;
       connectedRef.current = conn;
+      internalRef.current  = internal;
 
       /* FPS tracking */
       scene.onFps = (f) => setFps(f);
